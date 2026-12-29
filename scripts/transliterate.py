@@ -58,23 +58,16 @@ def hk_to_iast(s: str) -> str:
 #  SLP1 → IAST
 # ═══════════════════════════════════════════════════════════════════════
 
-# Character-level mapping used by add_mahavyutpatti.py (moved here).
+# Standard SLP1 (Sanskrit Library Phonetic Basic): one ASCII character per sound.
+# (Until 2026-12-30 this table was a Harvard-Kyoto-like map copied from add_mahavyutpatti.py —
+#  no f=ṛ, and S/z the other way round. Nothing imported it, so no data was built with it.)
 _SLP1_IAST: dict[str, str] = {
-    "A": "ā",
-    "I": "ī",
-    "U": "ū",
-    "R": "ṛ",
-    "L": "ḷ",
-    "M": "ṃ",
-    "H": "ḥ",
-    "G": "ṅ",
-    "J": "ñ",
-    "T": "ṭ",
-    "D": "ḍ",
-    "N": "ṇ",
-    "S": "ṣ",
-    "z": "ś",
-    "~": "ñ",
+    "A": "ā", "I": "ī", "U": "ū", "f": "ṛ", "F": "ṝ", "x": "ḷ", "X": "ḹ", "E": "ai", "O": "au",
+    "M": "ṃ", "H": "ḥ", "~": "m̐",
+    "K": "kh", "G": "gh", "N": "ṅ", "C": "ch", "J": "jh", "Y": "ñ",
+    "w": "ṭ", "W": "ṭh", "q": "ḍ", "Q": "ḍh", "R": "ṇ",
+    "T": "th", "D": "dh", "P": "ph", "B": "bh",
+    "S": "ś", "z": "ṣ", "L": "ḻ",
 }
 
 
@@ -274,8 +267,11 @@ if __name__ == "__main__":
         ("HK", "prajJApAramitA"),
         ("IAST", "dharma"),
         ("IAST", "prajñāpāramitā"),
-        ("SLP1 (via slp1_to_iast)", "Darma"),
     ]
+    for slp, want in [("Darma", "dharma"), ("kftvA", "kṛtvā"), ("cikIrzati", "cikīrṣati"), ("aMSaH", "aṃśaḥ"),
+                      ("prajYApAramitA", "prajñāpāramitā")]:
+        got = slp1_to_iast(slp)
+        print(f"  {'SLP1':30s}  {slp:20s} → IAST: {got:25s} {'OK' if got == want else 'FAIL, want ' + want}")
     for label, text in tests:
         iast = detect_and_convert_to_iast(text)
         norm = normalize(iast)

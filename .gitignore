@@ -20,6 +20,8 @@ scripts/
 !scripts/build_bilex_index.py
 !scripts/build_autocomplete.py
 !scripts/build_search_index.py
+!scripts/build_shards.py
+!scripts/build_forms.py
 
 # Claude Code 설정
 .claude/

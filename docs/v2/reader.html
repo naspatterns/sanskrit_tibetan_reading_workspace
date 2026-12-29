@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문장 분석 (실험) — haṃsa 사전</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="reader">
+<header>
+  <div class="bar">
+    <a class="brand" href="./" target="hamsa-dict">haṃsa 사전 <span>문장 분석 · 실험</span></a>
+    <span class="grow"></span>
+    <a class="toollink" href="./" target="hamsa-dict">사전으로</a>
+  </div>
+</header>
+<main>
+  <p class="notice"><b>실험 기능입니다.</b> 구절을 붙여 넣으면 단어별로 나눠 사전 풀이와 문법 분석을 붙입니다.
+    티벳어는 사전 표제어와 가장 길게 맞는 단위로 자르고, 산스크리트는 띄어 쓴 단어 단위로 분석합니다.
+    사전에 없는 단어는 sandhi를 되돌리거나 둘·셋으로 나눠 본 후보를 노란색으로 보여 줍니다(융합된 모음, 복합어).
+    띄어쓰기가 전혀 없는 문장은 아직 받지 못합니다. 결과는 후보일 뿐이니 확인해서 쓰세요.</p>
+  <textarea id="text" rows="4" spellcheck="false" autocapitalize="off"
+    placeholder="dharmasya tattvaṃ nihitaṃ guhāyām   ·   སངས་རྒྱས་ཆོས་དང་ཚོགས་ཀྱི་མཆོག་རྣམས་ལ།   ·   sangs rgyas chos dang tshogs kyi mchog rnams la"></textarea>
+  <div class="controls">
+    <label><input type="radio" name="lang" value="auto" checked> 자동</label>
+    <label><input type="radio" name="lang" value="sa"> 산스크리트</label>
+    <label><input type="radio" name="lang" value="bo"> 티벳어</label>
+    <button id="run" class="primary">분석</button>
+    <span class="samples">예문:
+      <a data-s="evaṃ mayā śrutam ekasmin samaye bhagavān rājagṛhe viharati sma">산스크리트</a>
+      <a data-s="tac chrutvā rājā gṛhaṃ gatvābravīt | dharmakāyasyātmabhāvo nāsti">sandhi</a>
+      <a data-s="སངས་རྒྱས་ཆོས་དང་ཚོགས་ཀྱི་མཆོག་རྣམས་ལ། །བྱང་ཆུབ་བར་དུ་བདག་ནི་སྐྱབས་སུ་མཆི།">티벳 문자</a>
+      <a data-s="byang chub sems dpa' sems dpa' chen po rnams kyis shes rab kyi pha rol tu phyin pa la bslab par bya'o">와일리</a>
+    </span>
+  </div>
+  <div id="perf" class="perf" hidden></div>
+  <section id="line" class="segline" hidden></section>
+  <section id="out"></section>
+</main>
+<script src="../translit.js"></script>
+<script src="tibetan.js"></script>
+<script src="common.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
