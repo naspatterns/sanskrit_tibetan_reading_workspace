@@ -3,31 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanskrit–Tibetan Reading Workspace</title>
-<link rel="stylesheet" href="style.css">
+<title>HCBS Sanskrit–Tibetan Reading Workspace</title>
+<link rel="stylesheet" href="style.css?v=6">
 </head>
-<body>
+<body class="home">
+<nav class="topnav">
+  <a href="reader.html" target="hamsa-reader" title="구절을 붙여 넣어 단어별로 나눠 보는 실험 도구 (새 창)">문장 분석</a>
+  <a href="#" data-feedback class="fb">기능 제안</a>
+</nav>
 <header>
   <div class="bar">
-    <a class="brand" href="./">Sanskrit–Tibetan Reading Workspace</a>
+    <a class="brand" href="./" aria-label="HCBS Sanskrit–Tibetan Reading Workspace"><span class="org">HCBS</span><span class="wm">Sanskrit<i>–</i>Tibetan</span><span class="sub">Reading Workspace</span></a>
     <div class="searchbox">
-      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false"
-             placeholder="dharma · धर्म · chos · sangs rgyas · 法" aria-label="검색어">
+      <svg class="mag" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="검색어">
       <ul id="ac" hidden></ul>
     </div>
-    <a class="toollink" href="reader.html" target="hamsa-reader" title="구절을 붙여 넣어 단어별로 나눠 보는 실험 도구 (새 창)">문장 분석 <span>실험</span></a>
   </div>
 </header>
+<div class="homeextra">
+  <div class="homebtns">
+    <button id="btn-search" type="button">사전 검색</button>
+    <a class="btn" href="reader.html" target="hamsa-reader">문장 분석 (실험)</a>
+  </div>
+  <p class="homehint">입력 가능: IAST · Harvard-Kyoto · देवनागरी · Wylie · བོད་ཡིག · 漢字<br>
+    예: <a data-q="dharma">dharma</a> <a data-q="gacchati">gacchati</a> <a data-q="sangs rgyas">sangs rgyas</a> <a data-q="བྱང་ཆུབ">བྱང་ཆུབ</a> <a data-q="法">法</a></p>
+</div>
 <main>
   <div id="perf" class="perf" hidden></div>
-  <section id="result">
-    <p class="hint">단어를 입력하세요. IAST, Harvard-Kyoto, 데바나가리, 와일리, 티벳 문자, 한자를 받습니다.</p>
-  </section>
+  <section id="result"></section>
 </main>
 <footer class="sitefoot">
-  <a href="v1/">이전 화면</a> ·
-  <a href="https://github.com/naspatterns/sanskrit_tibetan_reading_workspace/blob/main/LICENSES.md" target="_blank" rel="noopener">자료 출처·라이선스</a> ·
-  <a href="https://github.com/naspatterns/sanskrit_tibetan_reading_workspace" target="_blank" rel="noopener">GitHub</a>
+  <span class="l"><a href="v1/">이전 화면</a><a href="https://github.com/naspatterns/sanskrit_tibetan_reading_workspace/blob/main/LICENSES.md" target="_blank" rel="noopener">자료 출처·라이선스</a></span>
+  <span class="r"><a href="https://github.com/naspatterns/sanskrit_tibetan_reading_workspace" target="_blank" rel="noopener">GitHub</a><a href="#" data-feedback>기능 제안·의견 보내기</a></span>
 </footer>
 <aside id="panel" hidden>
   <div class="panel-head"><h2 id="panel-title">문법</h2><button id="panel-close" aria-label="닫기">×</button></div>
@@ -36,6 +44,7 @@
 <script src="translit.js"></script>
 <script src="tibetan.js"></script>
 <script src="common.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
+<script src="feedback.js?v=1"></script>
 </body>
 </html>

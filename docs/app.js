@@ -390,6 +390,9 @@
   }
 
   function go(word, opts) {
+    word = (word || "").trim();
+    if (!word) return;
+    document.body.classList.remove("home");
     $("q").value = word;
     $("ac").hidden = true;
     history.replaceState(null, "", "?q=" + encodeURIComponent(word));
@@ -418,6 +421,8 @@
     q.addEventListener("blur", () => setTimeout(() => ($("ac").hidden = true), 100));
     $("panel-close").onclick = () => ($("panel").hidden = true);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("panel").hidden = true; });
+    $("btn-search").onclick = () => { if (q.value.trim()) go(q.value); else q.focus(); };
+    document.querySelectorAll(".homehint a[data-q]").forEach((a) => (a.onclick = () => go(a.dataset.q)));
     const init = new URLSearchParams(location.search).get("q");
     if (init) go(init); else q.focus();
   }
