@@ -25,13 +25,13 @@
 
   function getSearchUrl() {
     return isLocal()
-      ? "../search.sqlite?v=" + Date.now()
+      ? "../../search.sqlite?v=" + Date.now()
       : HF_BASE + "search.sqlite";
   }
 
   function getDictUrl() {
     return isLocal()
-      ? "../dict.sqlite?v=" + Date.now()
+      ? "../../dict.sqlite?v=" + Date.now()
       : HF_BASE + "dict.sqlite";
   }
 
