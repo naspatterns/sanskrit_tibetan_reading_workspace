@@ -3,9 +3,9 @@
 // window.Hamsa
 (function () {
   "use strict";
-  // 데이터는 별도 저장소(naspatterns/hamsa-dict-data)의 GitHub Pages에서 받는다. 같은 출처라 CORS가 필요 없다.
+  // 데이터는 별도 저장소(naspatterns/sanskrit_tibetan_reading_workspace_data)의 GitHub Pages에서 받는다. 같은 출처라 CORS가 필요 없다.
   // 로컬에서는 docs/data (build/shards-v2 로 가는 링크)를 쓴다.
-  const DATA = /\.github\.io$/.test(location.hostname) ? "/hamsa-dict-data/data/" : "data/";
+  const DATA = /\.github\.io$/.test(location.hostname) ? "/sanskrit_tibetan_reading_workspace_data/data/" : "data/";
   const cache = new Map();
   const H = { DATA, meta: null, formsMeta: null };
 
