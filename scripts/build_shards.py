@@ -17,6 +17,7 @@
 조각 항목 = [사전id, 표제어 표시형, 본문, 한국어 번역?]
 
     python3 scripts/build_shards.py
+    python3 scripts/build_shards.py --public --out build/shards-public   # 공개 배포용 (PUBLIC_EXCLUDE 제외)
 """
 from __future__ import annotations
 
@@ -67,6 +68,8 @@ TIB_CORE = ["rangjung-yeshe", "hopkins2015", "t84000", "tshig-mdzod-chen-mo"]
 TIB_SKIP = {"mahavyutpatti", "mahavyutpatti-skt"}  # 정본 MVY가 대역어 표로 들어간다
 TIB_FILES = {"greatdict": "great-dictionary"}
 MVY = "Multilingual/Mahavyutpatti/_canonical/mahavyutpatti.jsonl"
+# 공개 배포에서 빼는 정본: registry에 "개인 연구용/개인용"으로 적힌 것 (PCED 추출 빨리 사전, Kokonor 대사전)
+PUBLIC_EXCLUDE = {"ped", "nyanatiloka", "mizuno", *PALI_CJK, "greatdict"}
 
 # ── 기존 DB에서 뺄 것: 정본으로 대체됐거나 같은 저작의 다른 파일 ─────
 REPLACED = {
@@ -162,6 +165,14 @@ def write_shards(layer: str, buckets: dict[int, dict]) -> dict:
 
 
 def main() -> None:
+    global OUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--public", action="store_true", help="공개 배포용: PUBLIC_EXCLUDE의 사전을 뺀다")
+    ap.add_argument("--out", help="출력 폴더 (기본 build/shards-v2)")
+    args = ap.parse_args()
+    if args.out:
+        OUT = (ROOT / args.out).resolve() if not os.path.isabs(args.out) else Path(args.out)
     t0 = time.time()
     if not CANON.is_dir():
         sys.exit(f"정본 데이터 폴더가 없습니다: {CANON} (SSD 연결 또는 HAMSA_DATA 확인)")
@@ -181,6 +192,9 @@ def main() -> None:
 
     # ── 1. 정본 ──────────────────────────────────────────────────────
     for w in canonical_works():
+        if args.public and w["id"] in PUBLIC_EXCLUDE:
+            report["skipped"][w["id"]] = "공개 배포 제외 (개인 연구용 자료)"
+            continue
         if not w["path"].exists():
             report["skipped"][w["id"]] = "파일 없음"
             continue
